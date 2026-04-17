@@ -9,15 +9,15 @@ try {
     include '../includes/DatabaseConnection.php';
     include '../includes/DatabaseFunctions.php';
 
-    // 1. Xử lý cập nhật thông tin (POST)
+   
     if (isset($_POST['name'])) {
         updateUser($pdo, $_POST['userid'], $_POST['name'], $_POST['email']);
         
-        // Quay về trang quản lý User
+     
         header('location: users.php');
         exit();
     } else {
-        // 2. Lấy thông tin User hiện tại (GET)
+      
         $user = getUser($pdo, $_GET['id']); 
         $title = 'Edit User Profile';
 

@@ -9,12 +9,12 @@ try {
     include '../includes/DatabaseConnection.php';
     include '../includes/DatabaseFunctions.php'; 
 
-    $reviews = allReviews($pdo); // Gọi hàm từ thư viện
+    $reviews = allReviews($pdo); 
     $totalReviews = totalReviews($pdo); 
     $title = 'Review Management (Admin)';
 
     ob_start();
-    include '../templates/admin_reviews.html.php'; // Dùng template CÓ nút Sửa/Xóa
+    include '../templates/admin_reviews.html.php'; 
     $output = ob_get_clean();
 } catch (PDOException $e) {
     $output = 'Database error: ' . $e->getMessage();

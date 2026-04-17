@@ -9,15 +9,15 @@ try {
     include '../includes/DatabaseConnection.php';
     include '../includes/DatabaseFunctions.php';
 
-    // 1. Xử lý khi nhấn nút "Add User" (POST)
+  
     if (isset($_POST['name'])) {
         addUser($pdo, $_POST['name'], $_POST['email']);
-        // Refresh lại chính trang này để cập nhật danh sách và tránh trùng lặp khi F5
+  
         header('location: users.php');
         exit(); 
     }
 
-    // 2. Lấy danh sách để hiển thị (GET)
+
     $users = allUsers($pdo);
     $title = 'Manage Users';
 
